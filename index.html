@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emphatta | Learn, Elevate!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --navy: #003060; --red: #B01E3D; --soft-bg: #F8FAFC; }
+        .bg-navy { background-color: var(--navy); }
+        .text-navy { color: var(--navy); }
+        .bg-red-custom { background-color: var(--red); }
+        .page-section { display: none; }
+        .page-section.active { display: block; }
+        .card-shadow { box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+    </style>
+</head>
+<body class="bg-white font-sans text-gray-800">
+
+    <!-- NAVIGATION (Global) -->
+    <nav class="flex items-center justify-between px-10 py-4 bg-white sticky top-0 z-50 shadow-sm">
+        <div class="flex items-center space-x-2 cursor-pointer" onclick="showPage('home')">
+            <div class="w-10 h-10 bg-gray-200 rounded flex items-center justify-center font-bold text-navy">E</div>
+            <span class="font-bold text-xl tracking-tight text-navy">EMPHATTA</span>
+        </div>
+        <div class="hidden md:flex space-x-8 font-medium text-gray-600">
+            <a href="javascript:void(0)" onclick="showPage('home')" class="hover:text-red-600">Home</a>
+            <a href="javascript:void(0)" onclick="showPage('courses')" class="hover:text-red-600">Courses</a>
+            <a href="javascript:void(0)" onclick="showPage('about')" class="hover:text-red-600">About Us</a>
+            <a href="javascript:void(0)" onclick="showPage('contact')" class="hover:text-red-600">Contact</a>
+        </div>
+        <button onclick="showPage('contact')" class="bg-red-custom text-white px-6 py-2 rounded-full font-bold hover:bg-red-700 transition">Get Started</button>
+    </nav>
+
+    <!-- PAGE 1: HOME -->
+    <main id="home" class="page-section active">
+        <!-- Hero -->
+        <section class="bg-[#E9F0F7] px-10 py-20 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 space-y-6">
+                <span class="bg-blue-600 text-white px-4 py-1 rounded-full text-xs font-bold">Hands-on tech focus</span>
+                <h1 class="text-5xl font-extrabold text-navy leading-tight">Less Talk, More Tech: <br><span class="text-black">Learn by Doing</span></h1>
+                <p class="text-gray-600 text-lg max-w-lg">Our training is built around action. Harness real skills that employers demand.</p>
+                <button onclick="showPage('courses')" class="bg-navy text-white px-8 py-3 rounded font-bold">Explore Courses →</button>
+            </div>
+            <div class="md:w-1/2 mt-10 md:mt-0 bg-gray-300 h-64 rounded-xl flex items-center justify-center text-gray-400"><i class="fas fa-image text-5xl"></i></div>
+        </section>
+
+        <!-- Stats -->
+        <section class="py-12 px-10 grid grid-cols-2 md:grid-cols-4 gap-8 text-center border-b">
+            <div><h3 class="text-3xl font-bold text-red-600">150+</h3><p class="text-xs text-gray-500">Courses</p></div>
+            <div><div class="w-8 h-8 bg-gray-200 mx-auto mb-2"></div><p class="text-xs">Industry Experts</p></div>
+            <div><h3 class="text-3xl font-bold text-red-600">50+</h3><p class="text-xs text-gray-500">Trainers</p></div>
+            <div><div class="w-8 h-8 bg-gray-200 mx-auto mb-2"></div><p class="text-xs">Career Focused</p></div>
+        </section>
+
+        <!-- Featured -->
+        <section class="py-20 px-10 text-center">
+            <h2 class="text-3xl font-bold text-navy">Start Learning Today</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+                <div class="p-6 border rounded-xl hover:shadow-lg transition">
+                    <div class="h-32 bg-gray-100 rounded mb-4"></div>
+                    <h4 class="font-bold">Digital Transformation</h4>
+                    <p class="text-sm text-gray-500 my-4">Modernize your career with AI and Cloud skills.</p>
+                    <button onclick="showPage('detail')" class="text-red-600 font-bold">Learn More →</button>
+                </div>
+                <!-- Repeat cards... -->
+            </div>
+        </section>
+    </main>
+
+    <!-- PAGE 2: COURSE LISTING -->
+    <main id="courses" class="page-section">
+        <section class="px-10 py-12">
+            <h2 class="text-3xl font-bold text-navy mb-2">Explore Our Courses</h2>
+            <p class="text-gray-500 mb-8">Comprehensive IT training programs designed by industry experts.</p>
+            
+            <div class="flex flex-col md:flex-row gap-10">
+                <!-- Sidebar -->
+                <aside class="w-full md:w-1/4 space-y-8">
+                    <div class="relative"><input type="text" placeholder="Search courses..." class="w-full border p-2 pl-10 rounded"><i class="fas fa-search absolute left-3 top-3 text-gray-400"></i></div>
+                    <div>
+                        <h5 class="font-bold mb-4">Browse By Category</h5>
+                        <div class="space-y-2 text-sm">
+                            <label class="flex items-center"><input type="checkbox" class="mr-2"> AI & Machine Learning</label>
+                            <label class="flex items-center"><input type="checkbox" class="mr-2"> Cloud Computing</label>
+                            <label class="flex items-center"><input type="checkbox" class="mr-2"> Data Science</label>
+                            <label class="flex items-center"><input type="checkbox" class="mr-2"> Cyber Security</label>
+                        </div>
+                    </div>
+                </aside>
+                <!-- Grid -->
+                <div class="w-full md:w-3/4 grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="border p-4 rounded-xl flex gap-4 items-center">
+                        <div class="w-20 h-20 bg-blue-100 rounded shrink-0"></div>
+                        <div>
+                            <h4 class="font-bold">Copilot Foundation</h4>
+                            <p class="text-xs text-gray-500">Enhance efficiency and automate workflows.</p>
+                            <button onclick="showPage('detail')" class="text-red-600 text-xs font-bold mt-2">Learn More</button>
+                        </div>
+                    </div>
+                    <!-- Repeat for other items -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- PAGE 3: COURSE DETAIL -->
+    <main id="detail" class="page-section">
+        <section class="bg-gray-50 px-10 py-12">
+            <div class="flex flex-col md:flex-row gap-10">
+                <div class="md:w-2/3">
+                    <span class="text-blue-600 font-bold text-sm">AI & Machine Learning</span>
+                    <h1 class="text-4xl font-extrabold text-navy mt-2">Artificial Intelligence Management System – Lead Auditor</h1>
+                    <div class="flex gap-4 mt-6">
+                        <button class="bg-navy text-white px-4 py-2 rounded text-sm">Automative</button>
+                        <button class="bg-navy text-white px-4 py-2 rounded text-sm">Auditing</button>
+                        <button class="bg-navy text-white px-4 py-2 rounded text-sm">Governance</button>
+                    </div>
+                    
+                    <div class="mt-12 bg-white p-8 rounded-xl shadow-sm border">
+                        <h3 class="text-xl font-bold mb-4">What You'll Learn</h3>
+                        <ul class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-600">
+                            <li><i class="fas fa-check text-green-500 mr-2"></i> Understand AI Systems</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i> Audit Frameworks</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i> Risk Management</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i> AI Compliance</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="md:w-1/3">
+                    <div class="bg-white p-6 rounded-xl border shadow-lg sticky top-24">
+                        <div class="h-48 bg-gray-200 rounded mb-4"></div>
+                        <h2 class="text-3xl font-bold text-navy">RM2000</h2>
+                        <p class="text-sm text-gray-400 mb-6">Course Details</p>
+                        <ul class="text-sm space-y-3 mb-8">
+                            <li class="flex justify-between"><span>Duration:</span><b>5 Days</b></li>
+                            <li class="flex justify-between"><span>Level:</span><b>Professional</b></li>
+                        </ul>
+                        <button class="w-full bg-red-custom text-white py-3 rounded-lg font-bold mb-4">Enroll Now</button>
+                        <button class="w-full border border-navy text-navy py-3 rounded-lg font-bold">Download Brochure</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- PAGE 4: ABOUT US -->
+    <main id="about" class="page-section">
+        <section class="py-20 px-10 text-center">
+            <span class="bg-blue-100 text-blue-600 px-4 py-1 rounded text-sm font-bold">About Us</span>
+            <h1 class="text-4xl font-extrabold text-navy mt-4 mb-6">Emphatta: Learn, Elevate!</h1>
+            <p class="max-w-2xl mx-auto text-gray-500">We champion education as a transformative tool, empowering each learner to transcend limitations.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-16 px-10">
+                <div class="bg-navy p-10 rounded-2xl text-white text-left">
+                    <h3 class="text-2xl font-bold mb-4">Mission</h3>
+                    <p class="text-blue-200">To bridge the skill gap in the tech industry through hands-on, practical learning experiences.</p>
+                </div>
+                <div class="bg-navy p-10 rounded-2xl text-white text-left">
+                    <h3 class="text-2xl font-bold mb-4">Vision</h3>
+                    <p class="text-blue-200">To be the global leader in digital transformation education and career advancement.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="bg-red-custom py-16 px-10 text-white flex justify-between items-center">
+            <h2 class="text-4xl font-bold italic">2023</h2>
+            <p class="text-right max-w-sm">Elevating tech talent and setting new benchmarks for industry training.</p>
+        </section>
+    </main>
+
+    <!-- PAGE 5: CONTACT -->
+    <main id="contact" class="page-section">
+        <section class="py-20 px-10">
+            <div class="text-center mb-16">
+                <h1 class="text-4xl font-bold text-navy">Get In Touch With Us</h1>
+                <p class="text-gray-500 mt-2">Have questions? We're here to help on your learning journey.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-16">
+                <div class="bg-blue-50 p-6 rounded-xl text-center border">
+                    <i class="fas fa-phone text-blue-600 mb-4 text-2xl"></i>
+                    <h5 class="font-bold text-sm">Phone Number</h5>
+                    <p class="text-xs text-gray-500">+603 1234 5678</p>
+                </div>
+                <div class="bg-red-50 p-6 rounded-xl text-center border">
+                    <i class="fas fa-envelope text-red-600 mb-4 text-2xl"></i>
+                    <h5 class="font-bold text-sm">Email Address</h5>
+                    <p class="text-xs text-gray-500">hello@emphatta.com</p>
+                </div>
+                <div class="bg-blue-50 p-6 rounded-xl text-center border">
+                    <i class="fas fa-map-marker-alt text-blue-600 mb-4 text-2xl"></i>
+                    <h5 class="font-bold text-sm">Location</h5>
+                    <p class="text-xs text-gray-500">Kuala Lumpur, Malaysia</p>
+                </div>
+                <div class="bg-red-50 p-6 rounded-xl text-center border">
+                    <i class="fas fa-clock text-red-600 mb-4 text-2xl"></i>
+                    <h5 class="font-bold text-sm">Business Hours</h5>
+                    <p class="text-xs text-gray-500">9:00 AM - 6:00 PM</p>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-12">
+                <div class="md:w-1/2">
+                    <h3 class="text-2xl font-bold text-navy mb-6">Let's start a conversation today</h3>
+                    <form class="space-y-4">
+                        <input type="text" placeholder="Full Name" class="w-full border p-3 rounded-lg bg-gray-50">
+                        <input type="email" placeholder="Email Address" class="w-full border p-3 rounded-lg bg-gray-50">
+                        <textarea placeholder="Your message..." rows="4" class="w-full border p-3 rounded-lg bg-gray-50"></textarea>
+                        <button class="bg-red-custom text-white px-10 py-3 rounded-lg font-bold">Send Message</button>
+                    </form>
+                </div>
+                <div class="md:w-1/2 bg-gray-200 rounded-2xl flex items-center justify-center">
+                    <span class="text-gray-400 font-bold uppercase tracking-widest">Map View Placeholder</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER (Global) -->
+    <footer class="bg-gray-100 py-16 px-10 border-t">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
+            <div><h4 class="font-bold text-navy text-xl mb-4">EMPHATTA</h4><p class="text-sm text-gray-500">Empowering the next generation of tech leaders through hands-on education.</p></div>
+            <div><h5 class="font-bold mb-4">Quick Links</h5><ul class="text-sm space-y-2 text-gray-600"><li>Home</li><li>Courses</li><li>About Us</li></ul></div>
+            <div><h5 class="font-bold mb-4">Contact</h5><p class="text-sm text-gray-600">Level 20, Tech Tower, KL<br>support@emphatta.com</p></div>
+            <div><h5 class="font-bold mb-4">Follow Us</h5><div class="flex space-x-4 text-xl"><i class="fab fa-facebook text-blue-600"></i><i class="fab fa-linkedin text-blue-800"></i><i class="fab fa-instagram text-red-500"></i></div></div>
+        </div>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            // Show requested page
+            document.getElementById(pageId).classList.add('active');
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
